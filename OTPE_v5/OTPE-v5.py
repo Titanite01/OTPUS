@@ -2,7 +2,7 @@
 # By Euan H.
 # V5 saved as OTPE-v5 
 # Title:  One Time Picture Exchange Mailbox
-# ASCII 7-Bit for fast speed, with hex 
+# ASCII 7-Bit for fast speed, removed HEX
 ### pyinstaller version for executables and all related modules
 #---------------------------------------------------------------------
 #####Example data
@@ -335,8 +335,9 @@ if mode == "encrypt":
 
     output = do_XOR(letter_array, cipher_chunk)
     output = "1" + output #1 is a signed bit, to help with compression to HEX
-    output = int(output)
-    compressed_output = hex(output)
+    compressed_output = output
+    #output = int(output)
+    #compressed_output = hex(output)                #for hex encryption
     
     write_to_file(current_path + "\\System_Files\\OTPE2_COUNT.txt", str(new_index))
     write_to_file(current_path + "\\NEW MESSAGE.txt",compressed_output)
@@ -349,7 +350,7 @@ else:   #decrypt
 
     raw_message = get_txt_from_file(current_path + "\\NEW MESSAGE.txt")
     in_message = raw_message
-    message_bin = int(in_message, 16) #decode hex
+    #message_bin = int(in_message, 16) #decode hex
     message_bin = str(message_bin)
     message_bin = message_bin[1:len(message_bin)] #remove the signed bit 
 
