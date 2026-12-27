@@ -351,7 +351,7 @@ else:   #decrypt
     raw_message = get_txt_from_file(current_path + "\\NEW MESSAGE.txt")
     in_message = raw_message
     #message_bin = int(in_message, 16) #decode hex
-    message_bin = str(message_bin)
+    message_bin = str(in_message)
     message_bin = message_bin[1:len(message_bin)] #remove the signed bit 
 
     cipher_array = get_img_data(imgpath)   #now locate the origin index from index - length
